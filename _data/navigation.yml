@@ -13,3 +13,6 @@ pages:
  # url: /blog
 #- name: Showcase
  # url: /showcase
+
+- name: Activity
+  url: /activity/

@@ -1,0 +1,44 @@
+---
+layout: default
+title: Activity
+navbar_title: Activity
+permalink: /activity/
+stylesheet: /assets/css/activity.css
+body_attr: 'data-page="activity"'
+photos:
+  - [summit, "At the summit marker on Mount Izumigatake"]
+  - [forest, "Evergreens along the trail"]
+  - [trail, "The rocky path through bare trees"]
+  - [snow, "Patches of snow on the forest floor"]
+  - [together, "A photo together on the trail"]
+---
+<div class="row activity-page">
+  <div class="col-lg-3 col-md-4 mb-4">
+    {% include widgets/profile_card_mini.html %}
+  </div>
+  <div class="col-lg-9 col-md-8">
+    <header class="activity-cover"><h1>Activity</h1></header>
+    <h2 class="activity-year">2026</h2>
+    <article id="chi">
+      <time datetime="2026-12-18">December 18, 2026</time>
+      <h3>Paper accepted at CHI</h3>
+      <p>On December 18, I learned that my paper had been accepted at CHI, the ACM Conference on Human Factors in Computing Systems.</p>
+    </article>
+    <article id="izumigatake">
+      <time datetime="2026-12-05">December 5, 2026</time>
+      <h3>Climbing Mount Izumigatake <span lang="ja">泉ケ岳</span></h3>
+      <p>I climbed Mount Izumigatake in Sendai. Under the evergreens, the forest floor was still green. Along the rocky stretch of the trail, the trees were bare and patches of snow lay between their trunks.</p>
+      <p>At 1,175 metres, I stopped for a photo beside the wooden summit marker. The inscription reads <span lang="ja">泉ケ岳山頂</span> — “Summit of Mount Izumigatake.”</p>
+      <div class="hike-gallery">
+        {% for photo in page.photos %}
+        <figure>
+          <a href="/assets/images/activity/{{ photo[0] }}.jpg">
+            <img src="/assets/images/activity/{{ photo[0] }}-small.jpg" width="840" height="630" alt="{{ photo[1] }}" loading="lazy">
+          </a>
+          <figcaption>{{ photo[1] }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </article>
+  </div>
+</div>
