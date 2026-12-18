@@ -5,14 +5,14 @@ body[data-page="activity"] { background: #f0eee8 !important; color: #292b28; }
   background: linear-gradient(90deg,#162a22 0%,#162a22c9 28%,transparent 90%),url('../images/activity/forest-small.jpg') center 46%/cover;
   min-height: 210px; display: flex; align-items: center; color: #faf8f2;
 }
-.activity-cover h1 { font: 400 clamp(2rem,3.5vw,3rem) Georgia,serif; letter-spacing: -.035em; margin: 0; padding: 0 2.5rem; }
-.activity-year { display:flex; align-items:center; gap:1rem; font-size:.85rem; letter-spacing:.12em; color:#66645e; margin:1.5rem 0 .8rem; }
+.activity-cover h1 { font: 400 clamp(1.8rem,3.1vw,2.65rem) Georgia,serif; letter-spacing: -.035em; margin: 0; padding: 0 2.5rem; }
+.activity-year { display:flex; align-items:center; gap:1rem; font-size:.8rem; letter-spacing:.12em; color:#66645e; margin:1.5rem 0 .8rem; }
 .activity-year::after { content:""; height:1px; flex:1; background:#d6d1c6; }
 .activity-page article { background:#faf9f5; margin-bottom:1.25rem; padding:clamp(1.2rem,3vw,2.5rem); scroll-margin-top:5rem; }
-.activity-page time { color:#57665b; font-size:.85rem; }
-.activity-page h3 { font:400 1.7rem/1.25 Georgia,serif; margin:.4rem 0 1rem; }
+.activity-page time { color:#57665b; font-size:.8rem; }
+.activity-page h3 { font:400 1.5rem/1.25 Georgia,serif; margin:.4rem 0 1rem; }
 .activity-page h3 span { font-size:.7em; white-space:nowrap; }
-.activity-page article p { line-height:1.75; }
+.activity-page article p { font-size:.925rem; line-height:1.75; }
 .activity-page article p:last-child { margin:0; }
 .hike-gallery { position:relative; max-width:480px; margin:1.5rem auto 0; border-radius:.65rem; overflow:hidden; }
 .hike-gallery a:not([hidden]) { display:block; cursor:zoom-in; }

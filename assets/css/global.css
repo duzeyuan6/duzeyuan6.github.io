@@ -150,3 +150,7 @@ div.lazy {
         transition: none;
     }
 }
+
+.activity-summary h6 { font-size: .925rem; }
+.activity-summary ul.small { font-size: .75rem; }
+.activity-summary time { flex: 0 0 6.5em; font-variant-numeric: tabular-nums; }
