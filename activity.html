@@ -29,16 +29,25 @@ photos:
       <h3>Climbing Mount Izumigatake <span lang="ja">泉ケ岳</span></h3>
       <p>I climbed Mount Izumigatake in Sendai. Under the evergreens, the forest floor was still green. Along the rocky stretch of the trail, the trees were bare and patches of snow lay between their trunks.</p>
       <p>At 1,175 metres, I stopped for a photo beside the wooden summit marker. The inscription reads <span lang="ja">泉ケ岳山頂</span> — “Summit of Mount Izumigatake.”</p>
-      <div class="hike-gallery">
+      {% capture controls %}
+        <button type="button" class="hike-prev" aria-label="Previous photo">&#8249;</button>
+        <button type="button" class="hike-next" aria-label="Next photo">&#8250;</button>
+        <span class="hike-count" aria-live="polite">1 / {{ page.photos | size }}</span>
+      {% endcapture %}
+      <div class="hike-gallery" role="region" aria-label="Mount Izumigatake photos" aria-roledescription="carousel">
         {% for photo in page.photos %}
-        <figure>
-          <a href="/assets/images/activity/{{ photo[0] }}.jpg">
-            <img src="/assets/images/activity/{{ photo[0] }}-small.jpg" width="840" height="630" alt="{{ photo[1] }}" loading="lazy">
-          </a>
-          <figcaption>{{ photo[1] }}</figcaption>
-        </figure>
+        <a href="/assets/images/activity/{{ photo[0] }}.jpg" {% unless forloop.first %}hidden{% endunless %}>
+          <img src="/assets/images/activity/{{ photo[0] }}-small.jpg" width="840" height="630" alt="{{ photo[1] }}" loading="lazy">
+        </a>
         {% endfor %}
+        {{ controls }}
       </div>
+      <dialog class="hike-viewer" aria-label="Enlarged photo">
+        <img alt="">
+        {{ controls }}
+        <button type="button" class="hike-close" aria-label="Close">&#215;</button>
+      </dialog>
+      <script src="/assets/js/hike.js" defer></script>
     </article>
   </div>
 </div>

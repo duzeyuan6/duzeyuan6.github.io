@@ -9,17 +9,30 @@ body[data-page="activity"] { background: #f0eee8 !important; color: #292b28; }
 .activity-year { display:flex; align-items:center; gap:1rem; font-size:.85rem; letter-spacing:.12em; color:#66645e; margin:1.5rem 0 .8rem; }
 .activity-year::after { content:""; height:1px; flex:1; background:#d6d1c6; }
 .activity-page article { background:#faf9f5; margin-bottom:1.25rem; padding:clamp(1.2rem,3vw,2.5rem); scroll-margin-top:5rem; }
-.activity-page time, .hike-gallery figcaption { color:#57665b; font-size:.85rem; }
+.activity-page time { color:#57665b; font-size:.85rem; }
 .activity-page h3 { font:400 1.7rem/1.25 Georgia,serif; margin:.4rem 0 1rem; }
 .activity-page h3 span { font-size:.7em; white-space:nowrap; }
 .activity-page article p { line-height:1.75; }
-.activity-page article p:last-child, .hike-gallery figure { margin:0; }
-.hike-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
-.hike-gallery figure:first-child { grid-column:1/-1; }
-.hike-gallery img { width:100%; height:auto; border-radius:.5rem; cursor:zoom-in; }
-.hike-gallery figcaption { margin-top:.4rem; }
+.activity-page article p:last-child { margin:0; }
+.hike-gallery { position:relative; max-width:480px; margin:1.5rem auto 0; border-radius:.65rem; overflow:hidden; }
+.hike-gallery a:not([hidden]) { display:block; cursor:zoom-in; }
+.hike-gallery img { display:block; width:100%; height:auto; }
+.hike-viewer { position:fixed; margin:auto; padding:0; border:0; background:transparent; max-width:96vw; max-height:94dvh; }
+.hike-viewer::backdrop { background:rgba(9,14,13,.92); }
+.hike-viewer img { display:block; width:min(96vw,125.33dvh); height:auto; cursor:zoom-out; }
+body:has(.hike-viewer[open]) { overflow:hidden; }
+:is(.hike-gallery,.hike-viewer) button, .hike-count {
+  position:absolute; background:rgba(10,17,15,.62); color:white; border:0; border-radius:50%;
+  display:grid; place-items:center; padding:0; width:38px; height:38px; font:28px/1 Arial,sans-serif;
+}
+:is(.hike-gallery,.hike-viewer) button:hover { background:rgba(10,17,15,.9); }
+.hike-prev,.hike-next { top:50%; transform:translateY(-50%); }
+.hike-prev { left:10px; }
+.hike-next { right:10px; }
+.hike-close { top:10px; right:10px; }
+.hike-count { bottom:10px; left:50%; transform:translateX(-50%); width:auto; height:auto; border-radius:20px; padding:4px 10px; font-size:12px; pointer-events:none; }
 @media(max-width:575px) {
-  .hike-gallery { grid-template-columns:1fr; }
+
   .activity-cover { min-height:160px; }
   .activity-cover h1 { padding:0 1.25rem; }
 }
